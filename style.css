@@ -14,14 +14,15 @@ body {
 main {
   flex: 1;
 }
-.header__container,
-.hero_container {
-  margin-inline: auto;
+.header__container {
+  display: flex;
+  justify-content: space-between;
 }
 .header__nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 40px;
 }
 .header__list {
   display: flex;
@@ -63,39 +64,38 @@ ul {
 .hero {
   padding-block: 70px;
 }
-.hero_container {
+.hero__container {
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
-.hero_content {
-  padding: 0px 0px 70px 0;
+.hero__content {
+  padding-bottom: 70px;
 }
-.hero_images {
+.hero__images {
   position: relative;
   max-width: 100%;
   margin: 0 0 0 auto;
 }
-.hero_desc {
+.hero__desc {
   font-family: "Space Grotesk";
   font-weight: 400;
   color: var(--black);
   margin-top: 35px;
 }
-.hero_button {
+.hero__button {
   margin-top: 35px;
   padding: 20px 35px;
   background: black;
   border-radius: 14px;
   width: fit-content;
 }
-.hero_button-text {
+.hero__button-text {
   color: white;
 }
 .companies_list {
   padding: 10px 0 0px;
   display: flex;
   justify-content: space-between;
-  flex-direction: row;
   align-items: center;
 }
 .services {
@@ -225,8 +225,6 @@ a.card_link {
   height: 42px;
   display: flex;
   align-items: center;
-  display: flex;
-  align-items: center;
   margin-right: 40px;
   background: var(--lightgreen);
   padding: 0px 7px;
@@ -344,8 +342,8 @@ a.card_link {
 }
 .team_cards {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
   gap: 40px;
 }
 .team_card {
@@ -396,7 +394,6 @@ a.card_link {
 .testimonials {
   display: flex;
   flex-direction: column;
-  /* justify-content: space-between; */
   overflow: hidden;
   margin: 80px 0px 240px;
   padding: 84px 0 68px;
@@ -410,11 +407,7 @@ a.card_link {
   transform: translateX(calc(-40% - 30px));
 }
 .testimonial-card {
-  /* position: relative; */
   flex: 0 0 60%;
-  /* border: solid 1px var(--lightgreen);
-  border-radius: 45px;
-  padding: 48px 52px; */
   box-sizing: border-box;
 }
 .testimonial-1_desc,
@@ -441,7 +434,6 @@ a.card_link {
   transform: rotate(-45deg);
 }
 .testimonial-author {
-  /* position: relative; */
   margin-left: 72.4px;
 }
 .testimonial-1_desc,
@@ -463,12 +455,6 @@ a.card_link {
   gap: 189px;
   margin: 124px auto 0;
 }
-/* .testimonials_nav_btn-LeftArrow {
-  margin-right: 80px;
-}
-.testimonials_nav_btn-RightArrow {
-  margin-left: 80px;
-} */
 .testimonials_nav_btn-arrow {
   line-height: 1;
   background: transparent;
@@ -606,14 +592,6 @@ a.card_link {
 .footer_main_contact_desc {
   color: white;
 }
-.footer_main_email {
-  background: #292a32;
-  border-radius: 14px;
-  padding: 58px 40px 59px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
 .footer_main_contact_heading {
   margin-bottom: 27px;
   padding: 0px 7px;
@@ -627,6 +605,14 @@ a.card_link {
 }
 .footer_main_contact_desc-2 {
   margin: 20px 0;
+}
+.footer_main_email {
+  background: #292a32;
+  border-radius: 14px;
+  padding: 58px 40px 59px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 .footer_main_email_input {
   appearance: none;
@@ -656,4 +642,513 @@ a.card_link {
 .footer_policy_privacy {
   color: white;
   border-bottom: 1px solid;
+}
+@media (max-width: 1240px) {
+  .header__nav {
+    display: none;
+  }
+}
+@media (max-width: 992px) {
+  body {
+    margin: 50px 40px 0px;
+  }
+  .header__nav {
+    display: none;
+  }
+  .hero__content {
+    padding: 0;
+  }
+  .companies_list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 20px;
+  }
+  .services {
+    margin: 70px 0;
+  }
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .proposal {
+    margin: 70px 0;
+  }
+  .proposal_card_images {
+    display: none;
+  }
+  .CaseStudies {
+    margin-bottom: 70px;
+  }
+  .examples {
+    padding: 30px;
+  }
+  .examples_card-1 {
+    margin-right: 20px;
+  }
+  .examples_card-2 {
+    padding: 0px 20px;
+  }
+  .examples_card-3 {
+    margin-left: 20px;
+  }
+  .process {
+    margin: 50px 0;
+  }
+  .process_card {
+    padding: 30px;
+  }
+  .process_card_heading-2 {
+    position: relative;
+    top: 0px;
+    left: 0px;
+    margin: 0px;
+    padding: 0px;
+  }
+  .process_card_img {
+    top: 30px;
+    right: 30px;
+  }
+  .team {
+    margin: 70px 0px;
+  }
+  .team_cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .testimonials {
+    margin: 70px 0;
+  }
+  .testimonials_track {
+    transform: translateX(calc(-70% - 30px));
+  }
+  .testimonial-card {
+    flex: 0 0 80%;
+    box-sizing: border-box;
+  }
+  .contact {
+    margin-top: 0px;
+  }
+  .form {
+    margin: 70px 0;
+    padding: 30px;
+  }
+  .form_input-radio {
+    margin-bottom: 30px;
+  }
+  .form_img {
+    display: none;
+  }
+  .form_message_input {
+    width: auto;
+  }
+  .form_btn {
+    width: 100%;
+    padding: 30px 0;
+  }
+  .footer {
+    margin-top: 0px;
+    padding: 30px;
+  }
+  .footer_nav {
+    flex-direction: column;
+    align-items: center;
+  }
+  .footer_links {
+    flex-direction: column;
+    gap: 5px;
+    margin: 10px 0;
+  }
+  .footer_logo {
+    float: none;
+  }
+  .footer_main {
+    margin: 20px 0 30px;
+    display: flex;
+    flex-direction: column;
+  }
+  .footer_main_contact_heading {
+    display: flex;
+    margin-bottom: 0;
+    width: fit-content;
+  }
+  .footer_main_contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .footer_main_contact_desc-1 {
+    margin-top: 10px;
+  }
+  .footer_main_contact_desc-2 {
+    margin: 10px 0;
+  }
+  .footer_main_contact_desc-3 {
+    width: 75%;
+    margin-bottom: 10px;
+  }
+  .footer_main_email {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+  }
+  .footer_main_email_btn {
+    font-size: 15px;
+    padding: 22px 0;
+  }
+  .footer_policy {
+    padding-top: 20px;
+    flex-direction: column;
+    align-items: center;
+  }
+  .footer_policy_info {
+    margin-right: 0px;
+  }
+}
+@media (max-width: 768px) {
+  body {
+    margin: 20px 10px 0px;
+  }
+  .header__nav {
+    display: none;
+  }
+  .header__nav__img {
+    width: 120px;
+    height: auto;
+  }
+  .hero__container {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero__content {
+    display: contents;
+  }
+  .hero__title {
+    order: 1;
+  }
+  .hero__images {
+    order: 2;
+    margin-left: 0px;
+  }
+  .hero__desc {
+    order: 3;
+  }
+  .hero__button {
+    order: 4;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .hero__button-text {
+    display: flex;
+    justify-content: center;
+  }
+  .companies_list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 20px;
+  }
+  .services {
+    margin: 50px 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .services_heading {
+    float: none;
+    width: fit-content;
+    display: flex;
+    margin-bottom: 20px;
+  }
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .card {
+    padding: 20px;
+    height: 170px;
+  }
+  .card_heading-1,
+  .card_heading-2 {
+    font-size: 18px;
+  }
+  .card_images {
+    top: 20px;
+    bottom: 0px;
+    right: 20px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+  }
+  .card_link {
+    display: flex;
+    flex-direction: column;
+    position: static;
+    bottom: 0px;
+    left: 0px;
+    max-width: 60px;
+  }
+  img.card_link {
+    margin-top: 45px;
+  }
+  a.card_link {
+    margin-left: 0px;
+  }
+  .proposal {
+    height: auto;
+    margin: 50px 0;
+  }
+  .proposal_card {
+    padding: 20px;
+  }
+  .proposal_card_images {
+    display: none;
+  }
+  .proposal_card_info {
+    width: auto;
+  }
+  .proposal_card_button {
+    position: relative;
+    bottom: 0px;
+    outline: none;
+    border: none;
+  }
+  .CaseStudies {
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .CaseStudies_heading {
+    float: none;
+    margin-bottom: 20px;
+  }
+  .CaseStudies_desc {
+    width: auto;
+  }
+  .examples {
+    padding: 20px;
+  }
+  .examples_link {
+    padding: 0px 0px;
+    margin-right: 5px;
+    color: var(--lightgreen);
+  }
+  .examples_img {
+    margin-top: 5px;
+  }
+  .examples_info {
+    padding: 0px auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .examples_card-1 {
+    margin-right: 0px;
+    margin-bottom: 10px;
+  }
+  .examples_card-2 {
+    padding: 10px 0px;
+    border-right: 0px solid white;
+    border-left: 0px solid white;
+    border-top: 1px solid white;
+    border-bottom: 1px solid white;
+  }
+  .examples_card-3 {
+    margin-left: 0px;
+    margin-top: 10px;
+  }
+  .process {
+    margin: 50px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .process_heading {
+    margin-bottom: 20px;
+    margin-right: 0px;
+  }
+  .process_desc {
+    width: auto;
+  }
+  .process_cards {
+    gap: 15px;
+  }
+  .process_card {
+    padding: 20px;
+  }
+  .process_card_heading-1 {
+    font-size: 30px;
+  }
+  .process_card_heading-2 {
+    position: relative;
+    top: 0px;
+    left: 0px;
+    margin: 0px;
+    padding: 0px;
+    margin-right: 68px;
+  }
+  .process_card_img {
+    top: 20px;
+    right: 20px;
+  }
+  .team {
+    margin: 50px 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .team_desc {
+    width: auto;
+  }
+  .team_heading,
+  .testimonials_title_heading {
+    margin-bottom: 20px;
+    margin-right: 0px;
+  }
+  .team_cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .team_button {
+    display: flex;
+    justify-content: flex-end;
+    margin: 20px 0 0;
+  }
+  .testimonials {
+    margin: 50px 0;
+    padding: 20px 0;
+  }
+  .testimonials_title {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .testimonials_title_desc {
+    width: auto;
+  }
+  .testimonials_track {
+    transform: translateX(15px);
+  }
+  .testimonial-card {
+    flex: 0 0 calc(100% - 30px);
+  }
+  .testimonials_nav {
+    gap: 35px;
+  }
+  .testimonials_nav_dots {
+    gap: 10px;
+  }
+  .contact {
+    margin-top: 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .contact_heading {
+    margin-right: 0px;
+    margin-bottom: 20px;
+  }
+  .contact_desc {
+    width: auto;
+  }
+  .form {
+    margin: 50px 0;
+    padding: 20px;
+  }
+  .form_input-radio {
+    margin-bottom: 20px;
+  }
+  .form_img {
+    display: none;
+  }
+  .form_message_input {
+    width: auto;
+  }
+  .form_btn {
+    width: 100%;
+    padding: 20px 0;
+  }
+  .footer {
+    margin: 50px 0 0;
+    padding: 20px;
+  }
+  .footer_nav {
+    flex-direction: column;
+    align-items: center;
+  }
+  .footer_links {
+    flex-direction: column;
+    gap: 5px;
+    margin: 10px 0;
+  }
+  .footer_logo {
+    float: none;
+  }
+  .footer_main {
+    margin: 20px 0 30px;
+    display: flex;
+    flex-direction: column;
+  }
+  .footer_main_contact_heading {
+    display: flex;
+    margin-bottom: 0;
+    width: fit-content;
+  }
+  .footer_main_contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .footer_main_contact_desc-1 {
+    margin-top: 10px;
+  }
+  .footer_main_contact_desc-2 {
+    margin: 10px 0;
+  }
+  .footer_main_contact_desc-3 {
+    width: 85%;
+    margin-bottom: 10px;
+  }
+  .footer_main_email {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+  }
+  .footer_main_email_btn {
+    font-size: 15px;
+    padding: 22px 0;
+  }
+  .footer_policy {
+    padding-top: 20px;
+    flex-direction: column;
+    align-items: center;
+  }
+  .footer_policy_info {
+    margin-right: 0px;
+  }
+}
+@media (max-width: 403px) {
+  .card_images {
+    width: 50%;
+  }
+}
+@media (max-width: 363px) {
+  .card_images {
+    display: none;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .card_link {
+    max-width: none;
+  }
 }
