@@ -11,6 +11,9 @@ body {
   display: flex;
   flex-direction: column;
 }
+body.no-scroll {
+  overflow: hidden;
+}
 main {
   flex: 1;
 }
@@ -669,7 +672,9 @@ a.card_link {
 }
 @media (max-width: 1240px) {
   .header__burger {
+    position: fixed;
     display: flex;
+    right: 70px;
   }
   .header__nav {
     display: flex;
