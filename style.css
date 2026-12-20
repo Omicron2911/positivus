@@ -672,7 +672,6 @@ a.card_link {
 }
 @media (max-width: 1240px) {
   .header__burger {
-    position: fixed;
     display: flex;
     right: 70px;
   }
@@ -715,6 +714,9 @@ a.card_link {
   }
 }
 @media (max-width: 992px) {
+  .header__burger {
+    right: 40px;
+  }
   body {
     margin: 50px 40px 0px;
   }
@@ -875,6 +877,9 @@ a.card_link {
 @media (max-width: 768px) {
   body {
     margin: 20px 10px 0px;
+  }
+  .header__burger {
+    right: 10px;
   }
   .header__nav {
     width: 70%;
