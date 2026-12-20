@@ -643,17 +643,75 @@ a.card_link {
   color: white;
   border-bottom: 1px solid;
 }
+.header__burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 100;
+  padding: 0;
+}
+.header__burger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #191A23;
+  transition: all 0.3s ease;
+}
+@media (max-width: 1300px) {
+  body {
+    margin: 50px 70px;
+  }
+}
 @media (max-width: 1240px) {
+  .header__burger {
+    display: flex;
+  }
   .header__nav {
-    display: none;
+    display: flex;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 50%;
+    height: auto;
+    padding: 50px 20px 20px;
+    border-radius: 0 0 0 20px;
+    background-color: var(--grey);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    transition: right 0.4s ease;
+    z-index: 90;
+  }
+  .header__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+  }
+  .header__nav.active {
+    right: 0;
+  }
+  .header__burger.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
+  .header__burger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .header__burger.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
   }
 }
 @media (max-width: 992px) {
   body {
     margin: 50px 40px 0px;
-  }
-  .header__nav {
-    display: none;
   }
   .hero__content {
     padding: 0;
@@ -814,7 +872,7 @@ a.card_link {
     margin: 20px 10px 0px;
   }
   .header__nav {
-    display: none;
+    width: 70%;
   }
   .header__nav__img {
     width: 120px;
@@ -863,6 +921,7 @@ a.card_link {
     float: none;
     width: fit-content;
     display: flex;
+    margin-right: 0;
     margin-bottom: 20px;
   }
   .cards {
@@ -927,6 +986,7 @@ a.card_link {
   .CaseStudies_heading {
     float: none;
     margin-bottom: 20px;
+    margin-right: 0px;
   }
   .CaseStudies_desc {
     width: auto;

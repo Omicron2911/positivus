@@ -6,6 +6,7 @@
     <title>Positivus</title>
     <link rel="shortcut icon" href="images/favicon.svg" type="image/x-icon" />
     <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,7 +18,12 @@
     <header class="header">
       <div class="header__container">
         <img class="header__nav__img" src="images/Logo.svg" alt="" />
-        <nav class="header__nav">
+        <button class="header__burger" id="burger-btn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav class="header__nav" id="nav-menu">
           <ul class="header__list">
             <li class="header__list-item">
               <a class="header__list-link active" href="/">About us</a>
